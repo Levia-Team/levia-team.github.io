@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Levia Team — инструменты для занятий, которыми живут люди</title>
-<meta name="description" content="Levia Team — небольшая студия. Первый продукт — Auxo, редактор для тех, кто пишет.">
+<meta name="description" content="Levia Team — придумывает и делает инструменты для увлечённых людей.">
 <link rel="icon" type="image/svg+xml" href="assets/levia_team_favicon.svg">
 <style>
   :root{
@@ -49,15 +49,9 @@
     min-height:44px;transition:transform .12s, filter .12s;
   }
   .btn:hover{filter:brightness(1.08)}
-  .btn-ghost{
-    display:inline-flex;align-items:center;gap:8px;min-height:44px;
-    border:1px solid var(--line-strong);color:var(--ink);
-    padding:9px 16px;border-radius:6px;font-size:14px;transition:border-color .12s,background .12s;
-  }
-  .btn-ghost:hover{border-color:var(--ink);background:var(--surface)}
 
   /* --- герой: асимметричная сетка, не по центру --- */
-  .hero{padding:clamp(56px,9vw,120px) 0 clamp(44px,6vw,72px)}
+  .hero{padding:clamp(56px,9vw,0px) 0 clamp(44px,6vw,72px)}
   .hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
   .kicker{
     grid-column:1/8;font-family:var(--mono);font-size:12px;letter-spacing:.16em;
@@ -69,8 +63,7 @@
     letter-spacing:-.028em;text-wrap:balance;
   }
   .hero .aside{grid-column:9/13;padding-top:8px}
-  .hero .aside p{margin:0 0 22px;color:var(--muted);font-size:16px;max-width:34ch}
-  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .aside p{margin:0;color:var(--muted);font-size:16px;max-width:34ch}
 
   /* --- полоса с фактами --- */
   .facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -79,36 +72,11 @@
   .facts .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .facts .v{font-size:15px}
 
-  /* --- продукт --- */
-  section{padding:clamp(52px,7vw,92px) 0}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
-  .sec-head .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
-  .sec-head h2{margin:0;font-size:clamp(20px,2.4vw,28px);font-weight:400;letter-spacing:-.01em}
-
-  .product .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
-  .product .name{
-    grid-column:1/7;margin:0;font-size:clamp(52px,9vw,124px);line-height:.92;
-    font-weight:350;letter-spacing:-.04em;
-  }
-  .product .about{grid-column:8/13;padding-bottom:8px}
-  .product .about p{margin:0 0 16px;color:var(--muted)}
-  .product .about ul{margin:0 0 22px;padding:0;list-style:none;border-top:1px solid var(--line)}
-  .product .about li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .product .about li span:first-child{color:var(--muted);min-width:96px}
-  .more{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:14px;min-height:44px}
-  .more:hover{text-decoration:underline;text-underline-offset:3px}
-
-  /* --- принципы: редакционный список, не карточки --- */
-  .principles ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-  .principles li{display:grid;grid-template-columns:68px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
-  .principles li .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;padding-top:4px}
-  .principles h3{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.01em}
-  .principles p{margin:0;color:var(--muted);max-width:62ch}
-
   /* --- связь --- */
+  section{padding:clamp(52px,7vw,92px) 0}
   .contact{border-top:1px solid var(--line)}
   .contact .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-  .contact h2{grid-column:1/7;margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:350;letter-spacing:-.02em;line-height:1.12}
+  .contact h2{grid-column:1/7;margin:0;font-size:clamp(26px,3.4vw,30px);font-weight:350;letter-spacing:-.02em;line-height:1.12}
   .contact .cols{grid-column:8/13;display:flex;flex-direction:column;gap:14px}
   .contact .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:14px}
   .contact .row a{color:var(--accent)}
@@ -119,12 +87,10 @@
   footer .wrap{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
 
   @media (max-width:900px){
-    .hero .wrap,.product .wrap,.contact .wrap{display:block}
+    .hero .wrap,.contact .wrap{display:block}
     h1{font-size:clamp(30px,7vw,44px);margin-bottom:26px}
-    .hero .aside,.product .about,.contact .cols{margin-top:28px}
+    .hero .aside,.contact .cols{margin-top:28px}
     .facts .wrap{grid-template-columns:1fr;gap:14px}
-    .product .name{font-size:clamp(44px,14vw,88px);margin-bottom:20px}
-    .principles li{grid-template-columns:40px 1fr;gap:14px}
     nav a{display:none}
   }
 </style>
@@ -135,8 +101,6 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="Levia Team"><img src="assets/levia_team_logo_horizontal.svg" alt="Levia Team" width="114" height="38"></a>
     <nav>
-      <a href="#auxo">Auxo</a>
-      <a href="#principles">Принципы</a>
       <a href="#contact">Связь</a>
       <a class="btn" href="#contact">Написать</a>
     </nav>
@@ -147,68 +111,11 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="kicker">Студия · с 2026</p>
+      <p class="kicker">Независимая команда · с 2026</p>
       <h1 id="hero-title">Инструменты для занятий, которыми люди живут.</h1>
       <div class="aside">
-        <p>Levia Team — небольшая студия. Мы делаем вещи для тех, у кого есть дело: книга, дневник, работа с чужими текстами. Первый продукт — Auxo.</p>
-        <div class="actions">
-          <a class="btn" href="#auxo">Смотреть Auxo</a>
-          <a class="btn-ghost" href="#principles">Наши принципы</a>
-        </div>
+        <p>Придумываем и делаем инструменты для увлечённых людей.</p>
       </div>
-    </div>
-  </section>
-
-  <div class="facts">
-    <div class="wrap">
-      <div><span class="k">Сейчас</span><span class="v">один продукт в работе</span></div>
-      <div><span class="k">Продукт</span><span class="v">Auxo — для тех, кто пишет</span></div>
-      <div><span class="k">Подход</span><span class="v">оформление разное, философия одна</span></div>
-    </div>
-  </div>
-
-  <section class="product" id="auxo" aria-labelledby="auxo-title">
-    <div class="sec-head wrap"><span class="num">01</span><h2 id="auxo-title">Сейчас в работе</h2></div>
-    <div class="wrap">
-      <p class="name">Auxo</p>
-      <div class="about">
-        <p>Редактор для тех, кто пишет художественное. Проверка текста, читаемость, стиль — но главное, чтобы курсор не мешал.</p>
-        <ul>
-          <li><span>Для кого</span><span>авторы, которые пишут книги</span></li>
-          <li><span>Состояние</span><span>в разработке, закрытая сборка</span></li>
-          <li><span>Название</span><span>от лат. auxilium — помощь</span></li>
-        </ul>
-        <a class="more" href="#contact">Спросить про доступ <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="principles" id="principles" aria-labelledby="principles-title">
-    <div class="sec-head wrap"><span class="num">02</span><h2 id="principles-title">Принципы</h2></div>
-    <div class="wrap">
-      <ol>
-        <li>
-          <span class="n">01</span>
-          <div>
-            <h3>Одно занятие за раз</h3>
-            <p>Инструмент должен исчезать в работе, а не требовать внимания к себе. Если человек закрыл окно с нашим интерфейсом и вернулся к тексту — мы справились.</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">02</span>
-          <div>
-            <h3>Никаких чисел на главном экране</h3>
-            <p>Счётчики слов, серии и графики не помогают писать. Статистика живёт там, где её ищут, а не там, где пишут.</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">03</span>
-          <div>
-            <h3>Разное оформление, одна философия</h3>
-            <p>У каждого продукта свой характер и своя палитра. Отношение к вашему времени одинаковое у всех.</p>
-          </div>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -218,7 +125,8 @@
       <div class="cols">
         <div class="row"><span class="label">Почта</span><a href="mailto:hi@levia.team">hi@levia.team</a></div>
         <div class="row"><span class="label">GitHub</span><a href="https://github.com/Levia-Team">github.com/Levia-Team</a></div>
-        <div class="row" style="border-bottom:none"><span class="label">Заметка</span><span>Отвечаем не мгновенно, но отвечаем.</span></div>
+        <div class="row"><span class="label">X / Twitter</span><a href="https://x.com/levia_team" rel="me">@levia_team</a></div>
+        <div class="row" style="border-bottom:none"><span class="label">&nbsp;</span><span>Отвечаем не мгновенно, но отвечаем.</span></div>
       </div>
     </div>
   </section>
